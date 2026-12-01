@@ -3,84 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>あおいろ水族館 | 海の生きものに出会う場所</title>
+<title>あおいろ水族館 | 深海に、光がさす。</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#0f2a3d;background:#eaf6ff;line-height:1.7}
-header{position:sticky;top:0;z-index:10;background:rgba(6,42,68,.92);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px)}
-header h1{font-size:20px;letter-spacing:.08em}
-header nav a{color:#bfe6ff;text-decoration:none;margin-left:16px;font-size:14px}
-.hero{background:linear-gradient(180deg,#035a8a 0%,#0290c7 55%,#6fd3f2 100%);color:#fff;text-align:center;padding:90px 20px 70px;position:relative;overflow:hidden}
-.hero h2{font-size:clamp(32px,6vw,56px);line-height:1.2}
-.hero p{margin:18px auto 28px;max-width:620px;font-size:17px}
-.btn{display:inline-block;background:#ffce3d;color:#123;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:700}
-.fish{font-size:42px;position:absolute;opacity:.85;animation:swim 9s linear infinite}
-@keyframes swim{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
-section{max-width:1000px;margin:0 auto;padding:64px 20px}
-h3{font-size:28px;margin-bottom:8px;color:#06406b}
-.lead{color:#4a6b80;margin-bottom:28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(6,64,107,.08)}
-.card .icon{font-size:44px}
-.card h4{margin:12px 0 6px;font-size:19px}
-.info{background:#06406b;color:#fff}
-.info .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.info h3{color:#fff}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#020d1a;color:#eaf6ff;line-height:1.9;letter-spacing:.02em}
+a{color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;background:linear-gradient(180deg,rgba(2,13,26,.75),rgba(2,13,26,0));color:#fff}
+header h1{font-size:18px;letter-spacing:.22em;font-weight:400}
+header nav a{text-decoration:none;margin-left:28px;font-size:13px;letter-spacing:.14em;opacity:.85}
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#020d1a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,13,26,.15) 0%,rgba(2,13,26,0) 35%,rgba(2,13,26,.55) 72%,#020d1a 100%)}
+.hero-text{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 40px 90px;width:100%}
+.hero-text small{letter-spacing:.35em;font-size:12px;color:#9fd8f2}
+.hero-text h2{font-size:clamp(44px,8vw,88px);line-height:1.15;font-weight:300;margin:18px 0 22px}
+.hero-text p{max-width:560px;font-size:17px;color:#d6ecf7}
+.hero-text .btn{display:inline-block;margin-top:32px;padding:14px 30px;border:1px solid rgba(255,255,255,.6);border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.12em}
+section{max-width:1100px;margin:0 auto;padding:110px 40px}
+.eyebrow{letter-spacing:.3em;font-size:12px;color:#7cc4e8}
+h3{font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1.3;margin:14px 0 18px}
+.lead{color:#a9c6d8;max-width:640px;font-size:17px}
+.wide{max-width:none;padding:0}
+.wide img{width:100%;height:72vh;object-fit:cover;display:block}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:48px;align-items:start}
+.gallery img{width:100%;border-radius:20px;display:block;object-fit:cover}
+.gallery img:first-child{aspect-ratio:4/3}
+.gallery img:last-child{aspect-ratio:3/4;margin-top:64px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);margin-top:48px}
+.card{background:#020d1a;padding:36px 28px}
+.card h4{font-size:20px;font-weight:400;margin-bottom:10px}
+.card p{color:#a9c6d8;font-size:15px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .info table{width:100%;border-collapse:collapse}
-.info td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-footer{text-align:center;padding:28px;color:#6b8a9e;font-size:13px}
+.info td{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.info td:last-child{text-align:right}
+footer{padding:48px 40px 60px;text-align:center;color:#6b8a9e;font-size:13px;letter-spacing:.1em}
+@media(max-width:700px){header{padding:18px 20px}header nav{display:none}section{padding:80px 20px}.hero-text{padding:0 20px 70px}.gallery{grid-template-columns:1fr}.gallery img:last-child{margin-top:0}.info{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🐠 あおいろ水族館</h1>
-  <nav><a href="#exhibit">展示</a><a href="#event">イベント</a><a href="#info">料金・営業時間</a></nav>
+  <h1>あおいろ水族館</h1>
+  <nav><a href="#whale">クジラ</a><a href="#deep">深海</a><a href="#info">料金・営業時間</a></nav>
 </header>
 
-<div class="hero">
-  <span class="fish" style="top:20px">🐠</span>
-  <span class="fish" style="top:110px;animation-delay:3s">🐢</span>
-  <span class="fish" style="top:190px;animation-delay:6s">🐙</span>
-  <h2>海の生きものに、<br>今日も出会える。</h2>
-  <p>大きな水槽をゆっくり泳ぐ魚たち、クラゲの幻想的な光、ペンギンのお散歩タイム。家族でも、ひとりでも楽しめる水族館です。</p>
-  <a class="btn" href="#info">営業時間と料金を見る</a>
+<div class="hero" id="whale">
+  <img src="images/hero-whale.webp" alt="深海を泳ぐ大きなクジラと、差し込む光">
+  <div class="hero-text">
+    <small>AOIRO AQUARIUM</small>
+    <h2>深海に、<br>光がさす。</h2>
+    <p>大きなクジラが、ゆっくりと泳ぐ。静かな深海に差し込む光のなかで、海の生きものたちに出会う場所。</p>
+    <a class="btn" href="#deep">深海へ、すすむ ↓</a>
+  </div>
 </div>
 
-<section id="exhibit">
-  <h3>展示の見どころ</h3>
-  <p class="lead">海の世界を、エリアごとに楽しめます。</p>
-  <div class="cards">
-    <div class="card"><div class="icon">🐠</div><h4>大水槽「青い海」</h4><p>イワシの群れと、大きなエイやサメが泳ぐ迫力の大水槽。トンネルから見上げる景色が人気です。</p></div>
-    <div class="card"><div class="icon">🪼</div><h4>クラゲギャラリー</h4><p>光に照らされてゆらゆら漂うクラゲたち。静かな空間で、ゆっくり眺める癒しのエリアです。</p></div>
-    <div class="card"><div class="icon">🐧</div><h4>ペンギンの丘</h4><p>元気に歩くペンギンたち。1日2回のお散歩タイムと、エサやりの時間は見逃せません。</p></div>
+<section id="deep">
+  <p class="eyebrow">DEEP SEA</p>
+  <h3>ひろく、深く、<br>静かな海へ。</h3>
+  <p class="lead">余白をたっぷりとった、開放的な空間。光の筋をたどるように進むと、クラゲのやわらかな光や、小さな魚の群れが見えてきます。</p>
+  <div class="gallery">
+    <img src="images/deep-sea-light.webp" alt="深海に差し込む光と小さな魚たち">
+    <img src="images/jellyfish.webp" alt="深海で漂うクラゲ">
   </div>
 </section>
 
-<section id="event">
-  <h3>今日のイベント</h3>
-  <p class="lead">時間は目安です。詳細は当日館内でご確認ください。</p>
+<section class="wide">
+  <img src="images/hero-whale.webp" alt="大きなクジラ">
+</section>
+
+<section>
+  <p class="eyebrow">EXHIBITION</p>
+  <h3>出会いの、つづき。</h3>
   <div class="cards">
-    <div class="card"><h4>🐧 ペンギンのお散歩</h4><p>11:00 / 14:30</p></div>
-    <div class="card"><h4>🐬 イルカショー</h4><p>12:00 / 15:00</p></div>
-    <div class="card"><h4>🐠 エサやり体験</h4><p>13:00（先着順）</p></div>
+    <div class="card"><h4>大水槽「青い海」</h4><p>イワシの群れと、大きなエイやサメが泳ぐ大水槽。トンネルから見上げる景色が人気です。</p></div>
+    <div class="card"><h4>クラゲギャラリー</h4><p>光に照らされてゆらゆら漂うクラゲたち。静かな空間で、ゆっくり眺める癒しのエリアです。</p></div>
+    <div class="card"><h4>ペンギンの丘</h4><p>元気に歩くペンギンたち。1日2回のお散歩タイムと、エサやりの時間は見逃せません。</p></div>
   </div>
 </section>
 
-<section id="info" class="info">
+<section id="info">
+  <p class="eyebrow">VISIT</p>
   <h3>料金・営業時間</h3>
-  <div class="grid">
+  <div class="info">
     <div>
       <table>
         <tr><td>大人</td><td>2,400円</td></tr>
         <tr><td>小・中学生</td><td>1,200円</td></tr>
         <tr><td>幼児（3歳以上）</td><td>600円</td></tr>
       </table>
-      <p style="margin-top:14px;color:#bfe6ff">※ 料金は仮のものです。公開前に差し替えてください。</p>
+      <p style="margin-top:16px;color:#7ea6bc;font-size:14px">※ 料金は仮のものです。公開前に差し替えてください。</p>
     </div>
     <div>
       <p>営業時間：9:30〜17:30（最終入館 17:00）</p>
       <p>休館日：毎週火曜日</p>
       <p>アクセス：最寄り駅から徒歩10分</p>
+      <p style="margin-top:20px;color:#a9c6d8">今日のイベント：ペンギンのお散歩 11:00 / 14:30、イルカショー 12:00 / 15:00、エサやり体験 13:00</p>
     </div>
   </div>
 </section>
