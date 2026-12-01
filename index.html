@@ -4,79 +4,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あおいろ水族館 | 深海に、光がさす。</title>
+<meta name="description" content="あおいろ水族館の仮公開サイト。大きなクジラが泳ぐ深海と、光のなかのクラゲや魚の群れに出会う場所。料金・営業時間・イベントを紹介します。">
+<meta name="theme-color" content="#020d1a">
+<meta property="og:title" content="あおいろ水族館 | 深海に、光がさす。">
+<meta property="og:description" content="大きなクジラが、ゆっくりと泳ぐ深海へ。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/hero-whale.webp">
+<link rel="preload" as="image" href="images/hero-whale.webp" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Aquarium","name":"あおいろ水族館","description":"大きなクジラが泳ぐ深海の水族館（仮公開用のサンプルサイトです）"}
+</script>
 <style>
+:root{--bg:#020d1a;--ink:#eaf6ff;--muted:#a9c6d8;--accent:#7cc4e8;--line:rgba(255,255,255,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#020d1a;color:#eaf6ff;line-height:1.9;letter-spacing:.02em}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;letter-spacing:.02em}
 a{color:inherit}
-header{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;color:#fff}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#020d1a;padding:8px 16px;z-index:20}
+.skip:focus{left:8px;top:8px}
+header{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;color:#fff;transition:background .3s,padding .3s}
+header.scrolled{position:fixed;background:rgba(2,13,26,.88);backdrop-filter:blur(8px);padding:14px 32px}
 header h1{font-size:16px;letter-spacing:.24em;font-weight:400}
 header nav a{text-decoration:none;font-size:13px;letter-spacing:.14em;opacity:.9}
-.hero{min-height:82vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#020d1a}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,13,26,0) 55%,rgba(2,13,26,.45) 85%,#020d1a 100%)}
+.hero{min-height:82vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--bg)}
+.hero img{position:absolute;inset:0;width:100%;height:110%;object-fit:cover;object-position:center 35%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,13,26,0) 55%,rgba(2,13,26,.45) 85%,var(--bg) 100%)}
 .hero-text{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 32px 64px;width:100%}
 .hero-text small{letter-spacing:.35em;font-size:11px;color:#9fd8f2}
 .hero-text h2{font-size:clamp(36px,6vw,64px);line-height:1.2;font-weight:300;margin:14px 0 0}
 .hero-text p{max-width:560px;font-size:16px;color:#d6ecf7;margin-top:14px}
-.hero-text .btn{display:none}
+.status{display:inline-block;margin-top:20px;padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;letter-spacing:.08em}
+main{display:block}
 section{max-width:1100px;margin:0 auto;padding:110px 40px}
-.eyebrow{letter-spacing:.3em;font-size:12px;color:#7cc4e8}
-h3{font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1.3;margin:14px 0 18px}
-.lead{color:#a9c6d8;max-width:640px;font-size:17px}
-.wide{max-width:none;padding:0}
-.wide img{width:100%;height:72vh;object-fit:cover;display:block}
-.gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:48px;align-items:start}
-.gallery img{width:100%;border-radius:20px;display:block;object-fit:cover}
-.gallery img:first-child{aspect-ratio:4/3}
-.gallery img:last-child{aspect-ratio:3/4;margin-top:64px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);margin-top:48px}
-.card{background:#020d1a;padding:36px 28px}
+.eyebrow{letter-spacing:.3em;font-size:12px;color:var(--accent)}
+h2,h3{font-family:"Shippori Mincho",Georgia,"Hiragino Mincho ProN",serif}
+h3{font-size:clamp(30px,4vw,44px);font-weight:400;line-height:1.4;margin:14px 0 18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.pair article{border:1px solid var(--line);border-radius:24px;padding:36px 32px;background:linear-gradient(180deg,rgba(124,196,232,.08),rgba(2,13,26,0))}
+.pair h4{font-family:"Shippori Mincho",Georgia,serif;font-size:22px;font-weight:400;margin-bottom:12px}
+.pair p{color:var(--muted);font-size:15px}
+.pair ul{list-style:none;margin-top:18px;color:#d6ecf7;font-size:15px}
+.pair li{padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.lead{color:var(--muted);max-width:640px;font-size:17px}
+.gallery{display:flex;gap:40px;margin-top:48px;align-items:center;justify-content:center;flex-wrap:wrap}
+.gallery .main{width:min(460px,100%);border-radius:20px;display:block;object-fit:cover;aspect-ratio:4/5}
+.gallery .circle{width:min(300px,70vw);height:min(300px,70vw);border-radius:50%;display:block;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.anemone{margin-top:48px}
+.anemone img{width:100%;border-radius:24px;aspect-ratio:16/9;object-fit:cover;display:block}
+.anemone figcaption{margin-top:16px;color:var(--muted);font-size:15px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.card{background:var(--bg);padding:36px 28px;transition:transform .3s,background .3s}
+.card:hover{transform:translateY(-4px);background:#04203a}
 .card h4{font-size:20px;font-weight:400;margin-bottom:10px}
-.card p{color:#a9c6d8;font-size:15px}
+.card p{color:var(--muted);font-size:15px}
+.events{list-style:none;margin-top:32px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.events li{display:flex;justify-content:space-between;gap:16px;background:var(--bg);padding:16px 20px}
+.events li.next{background:#06304f}
+.events time{color:var(--accent);font-variant-numeric:tabular-nums}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .info table{width:100%;border-collapse:collapse}
 .info td{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16)}
-.info td:last-child{text-align:right}
+.info td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 footer{padding:48px 40px 60px;text-align:center;color:#6b8a9e;font-size:13px;letter-spacing:.1em}
-@media(max-width:700px){header{padding:18px 20px}header nav{display:none}section{padding:80px 20px}.hero-text{padding:0 20px 70px}.gallery{grid-template-columns:1fr}.gallery img:last-child{margin-top:0}.info{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
+@media(max-width:700px){header{padding:18px 20px}header nav{display:none}section{padding:80px 20px}.hero-text{padding:0 20px 70px}.info{grid-template-columns:1fr}.events li{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
-<header>
+<a class="skip" href="#deep">本文へスキップ</a>
+<header id="site-header">
   <h1>あおいろ水族館</h1>
-  <nav><a href="#info">料金・営業時間</a></nav>
+  <nav aria-label="サイト内"><a href="#info">料金・営業時間</a></nav>
 </header>
 
 <div class="hero" id="whale">
-  <img src="images/hero-whale.webp" alt="深海を泳ぐ大きなクジラと、差し込む光">
+  <img id="hero-img" src="images/hero-whale.webp" alt="深海を泳ぐ大きなクジラと、差し込む光" fetchpriority="high">
   <div class="hero-text">
     <small>AOIRO AQUARIUM</small>
     <h2>深海に、<br>光がさす。</h2>
-    <p>大きなクジラが、ゆっくりと泳ぐ深海へ。</p>
+    <p>大きなクジラが、ゆっくりと泳ぐ深海へ。デートにも、家族のおでかけにも。</p>
+    <p><span class="status" id="today-status" aria-live="polite">本日の営業時間を確認しています…</span></p>
   </div>
 </div>
 
-<section id="deep">
+<main>
+<section id="deep" class="reveal">
   <p class="eyebrow">DEEP SEA</p>
   <h3>ひろく、深く、<br>静かな海へ。</h3>
   <p class="lead">余白をたっぷりとった、開放的な空間。光の筋をたどるように進むと、クラゲのやわらかな光や、小さな魚の群れが見えてきます。</p>
   <div class="gallery">
-    <img src="images/deep-sea-light.webp" alt="深海に差し込む光と小さな魚たち">
-    <img src="images/jellyfish.webp" alt="深海で漂うクラゲ">
+    <img class="main" src="images/jellyfish.webp" alt="深海で漂うクラゲ" loading="lazy" decoding="async" width="920" height="1150">
+    <img class="circle" src="images/fish-cute.webp" alt="光のなかを泳ぐかわいいクマノミ1匹" loading="lazy" decoding="async" width="600" height="600">
   </div>
+  <figure class="anemone">
+    <img src="images/anemone.webp" alt="イソギンチャクのなかで暮らすクマノミ" loading="lazy" decoding="async" width="1200" height="675">
+    <figcaption>クマノミのすみか、イソギンチャク。ふたりは助け合って生きています。</figcaption>
+  </figure>
 </section>
 
-<section>
+<section class="reveal">
   <p class="eyebrow">EXHIBITION</p>
   <h3>出会いの、つづき。</h3>
   <div class="cards">
-    <div class="card"><h4>大水槽「青い海」</h4><p>イワシの群れと、大きなエイやサメが泳ぐ大水槽。トンネルから見上げる景色が人気です。</p></div>
-    <div class="card"><h4>クラゲギャラリー</h4><p>光に照らされてゆらゆら漂うクラゲたち。静かな空間で、ゆっくり眺める癒しのエリアです。</p></div>
-    <div class="card"><h4>ペンギンの丘</h4><p>元気に歩くペンギンたち。1日2回のお散歩タイムと、エサやりの時間は見逃せません。</p></div>
+    <article class="card"><h4>大水槽「青い海」</h4><p>イワシの群れと、大きなエイやサメが泳ぐ大水槽。トンネルから見上げる景色が人気です。</p></article>
+    <article class="card"><h4>クラゲギャラリー</h4><p>光に照らされてゆらゆら漂うクラゲたち。静かな空間で、ゆっくり眺める癒しのエリアです。</p></article>
+    <article class="card"><h4>ペンギンの丘</h4><p>元気に歩くペンギンたち。1日2回のお散歩タイムと、エサやりの時間は見逃せません。</p></article>
+  </div>
+  <h3 style="margin-top:80px">今日のイベント</h3>
+  <ul class="events" id="events">
+    <li data-time="11:00"><span>ペンギンのお散歩</span><time datetime="11:00">11:00</time></li>
+    <li data-time="12:00"><span>イルカショー</span><time datetime="12:00">12:00</time></li>
+    <li data-time="13:00"><span>エサやり体験</span><time datetime="13:00">13:00</time></li>
+    <li data-time="14:30"><span>ペンギンのお散歩</span><time datetime="14:30">14:30</time></li>
+    <li data-time="15:00"><span>イルカショー</span><time datetime="15:00">15:00</time></li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">FOR COUPLES &amp; FAMILIES</p>
+  <h3>デートにも、<br>家族のおでかけにも。</h3>
+  <p class="lead">静かな光のなかをふたりで歩く夜と、子どもと一緒に生きものに会いに行く昼。どちらも、ゆっくり楽しめる水族館です。</p>
+  <div class="pair">
+    <article>
+      <h4>カップルで、夜の水族館へ</h4>
+      <p>青い光に包まれた、落ち着いたデートスポット。写真を撮りたくなる場所が、館内のあちこちにあります。</p>
+      <ul><li>クラゲギャラリー — 光と影のフォトスポット</li><li>大水槽の前で、ゆっくり座って眺める時間</li><li>夕方からの、静かな館内</li></ul>
+    </article>
+    <article>
+      <h4>家族で、はじめての海へ</h4>
+      <p>小さな子どもと一緒でも安心してまわれるように、館内はバリアフリー。ベビーカーのまま進めます。</p>
+      <ul><li>ベビーカーOK・授乳室あり</li><li>ペンギンのお散歩とエサやり体験</li><li>クマノミなど、子どもに人気の生きもの</li></ul>
+    </article>
   </div>
 </section>
 
-<section id="info">
+<section id="info" class="reveal">
   <p class="eyebrow">VISIT</p>
   <h3>料金・営業時間</h3>
   <div class="info">
@@ -92,11 +158,50 @@ footer{padding:48px 40px 60px;text-align:center;color:#6b8a9e;font-size:13px;let
       <p>営業時間：9:30〜17:30（最終入館 17:00）</p>
       <p>休館日：毎週火曜日</p>
       <p>アクセス：最寄り駅から徒歩10分</p>
-      <p style="margin-top:20px;color:#a9c6d8">今日のイベント：ペンギンのお散歩 11:00 / 14:30、イルカショー 12:00 / 15:00、エサやり体験 13:00</p>
     </div>
   </div>
 </section>
+</main>
 
 <footer>© あおいろ水族館 — 仮公開用のサンプルサイトです</footer>
+
+<script>
+// 営業時間・イベントは1か所のデータから表示する（仮の値です）
+const HOURS = { open: 9 * 60 + 30, close: 17 * 60 + 30, last: 17 * 60, closedDay: 2 }; // 火曜休館
+const now = new Date();
+const minutes = now.getHours() * 60 + now.getMinutes();
+const statusEl = document.getElementById('today-status');
+const isClosedDay = now.getDay() === HOURS.closedDay;
+const isOpen = !isClosedDay && minutes >= HOURS.open && minutes < HOURS.close;
+const dateStr = now.toLocaleDateString('ja-JP', { month: 'long', day: 'numeric', weekday: 'short' });
+statusEl.textContent = isClosedDay
+  ? `${dateStr} は休館日です`
+  : isOpen
+    ? `${dateStr} 営業中です ・ 17:30まで（最終入館 17:00）`
+    : `${dateStr} 9:30〜17:30 ・ 火曜休館`;
+
+// 次のイベントをハイライトする
+const items = [...document.querySelectorAll('#events li')];
+const next = items.find(li => {
+  const [h, m] = li.dataset.time.split(':').map(Number);
+  return !isClosedDay && (h * 60 + m) > minutes;
+});
+if (next) next.classList.add('next');
+
+// スクロールでヘッダーを固め、ヒーローをゆっくり動かす
+const header = document.getElementById('site-header');
+const heroImg = document.getElementById('hero-img');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+  if (!reduced && scrollY < innerHeight) heroImg.style.transform = `translateY(${scrollY * 0.18}px)`;
+}, { passive: true });
+
+// スクロールでふわりと表示する
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
